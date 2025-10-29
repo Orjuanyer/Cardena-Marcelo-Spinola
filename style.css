@@ -1,0 +1,405 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Montserrat;
+    background-color: #d9d9d9;
+}
+
+/*HEADER Y MENU NAV*/
+
+.header_info-contenedor {
+    background-color: #b7282e;
+    display: flex;
+    width: auto;
+    height: auto;
+    min-height: 60px;
+    min-width: 100px;
+    flex-wrap: wrap;
+}
+
+.header_info-lista {
+    display: flex;
+    flex-direction: row;
+    list-style: none;
+    gap: 30px;
+    align-items: center;
+    font-weight: 800;
+    color: #fff;
+    font-size: 20px;
+}
+
+.header-ubicacion {
+    color: #b7282e;
+    background-color: #fff;
+    padding: 5px 10px 5px 10px;
+    border-radius: 70px;
+}
+
+.header {
+    display: flex;
+    position: sticky;
+    z-index: 30;
+    top: 0;
+    background-color: #fff;
+    box-shadow: 2px 2px 4px #ec979b;
+    container-type: inline-size;
+    container-name: header;
+}
+
+.boton-menu {
+    color: #b7282e;
+    font-size: 3rem;
+    font-weight: 800;
+    position: absolute;
+    right: 10px;
+    margin-top: 10px;
+}
+
+#check {
+    display: none;
+}
+
+.header_navbar {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    z-index: 20;
+    background-color: #fff;
+    height: 23vh;
+    width: 100vw;
+    top: 80px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 25px;
+}
+
+.lista-navbar {
+    list-style: none;
+    display: inline-block;
+    flex-direction: column;
+}
+
+.lista-navbar .item-navbar {
+    padding: 15px;
+}
+
+.item-navbar a {
+    text-decoration: none;
+    color: black;
+    padding: 0 15px 0 15px;
+}
+
+.item-navbar a:hover {
+    color: #fff;
+    background-color: #b7282e;
+    border-radius: 10px;
+}
+
+#item-index {
+    padding: 0;
+    background-color: #b7282e;
+    border-radius: 10px;
+}
+
+#item-index a {
+    color: #fff;
+}
+
+#check:checked~.header_navbar {
+    display: flex;
+}
+
+.header_logo {
+    max-width: 100px;
+    width: 64px;
+    margin: 10px 20px;
+}
+
+/*FIN HEADER Y MENU NAV*/
+
+/*QUERIES HEADER Y MENU NAV*/
+
+@container header (min-width: 600px) {
+    .header_navbar {
+        display: inline-block;
+        position: static;
+        height: auto;
+    }
+
+    .lista-navbar {
+        display: flex;
+        height: 100%;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 50px;
+    }
+
+    .boton-menu{
+        display: none;
+    }
+
+
+}
+
+
+
+/*FIN QUERIES HEADER Y MENU NAV*/
+
+/*MAIN*/
+
+.fondo_contenedor {
+    position: relative;
+    container-type: inline-size;
+    container-name: fondo_contenedor;
+}
+
+.main_logo {
+    max-width: 100%;
+    min-width: 100%;
+    max-height: 100%;
+    min-height: 100%;
+}
+
+.logo-overlay {
+    background-color: #000a;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+}
+
+.titulo {
+    display: flex;
+    width: auto;
+    height: 100%;
+    flex-direction: column;
+    color: #fff;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+h1 {
+    padding: 20px 0 20px 0;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.titulo h2 {
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+/*FIN MAIN*/
+
+/*QUERIES MAIN */
+
+@container fondo_contenedor (min-width: 600px) {
+
+    .main_logo {
+        height: 85vh;
+    }
+
+    .logo-overlay {
+        height: 85vh;
+    }
+
+    h1 {
+        padding: 20px 0 20px 0;
+        font-size: 3rem;
+        font-weight: bold;
+    }
+
+    .titulo h2 {
+        font-weight: 600;
+        font-size: 1.5rem;
+    }
+}
+
+/*FIN QUERIES MAIN*/
+
+/*SECCION GALERIA*/
+
+.Galeria {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 2rem;
+    container-type: inline-size;
+    container-name: galeria;
+    
+}
+
+.linea-img {
+    width: 180px;
+
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(50%, 1fr));
+    grid-auto-rows: 1fr;
+    grid-auto-flow: row;
+    grid-auto-columns: 1fr;
+    min-height: 50vh;
+    margin: auto;
+    margin-top: 30px;
+    gap: 10px;
+    padding: 10px;
+}
+
+.grid-item {
+    margin: 3px;
+    padding: 5px;
+    font-size: 20px;
+    color: #fff;
+    border-radius: 16px;
+    display: grid;
+    place-content: center;
+}
+
+.grid-item:hover {
+    opacity: 0.8;
+}
+
+.grid-item:first-child {
+    background-image: linear-gradient(#0001, #000), url("fondo.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+
+}
+
+.grid-item:nth-child(2) {
+    background-image: linear-gradient(#0001, #000), url("fondo.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.grid-item:nth-child(3) {
+    background-image: linear-gradient(#0001, #000), url("fondo.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.grid-item:last-child {
+    background-image: linear-gradient(#0001, #000), url("fondo.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/*FIN GALERIA*/
+
+/*QUERIES GALERIA*/
+
+@container galeria (min-width: 600px){
+    .grid-item:first-child {
+        grid-column: 1/span 1;
+        grid-row: 1/span 4;
+    }
+
+    .grid-item:nth-child(2) {
+        grid-column: 2/span 1;
+        grid-row: 1/ span 2;
+    }
+
+    .grid-item:nth-child(3) {
+        grid-column: 2/ span 1;
+        grid-row: 3/ span 2;
+    }
+
+    .grid-item:last-child{
+        grid-column: 3/span 1;
+        grid-row: 1/ span 4;
+    }
+
+}
+
+/*FIN QUERIES GALERIA*/
+
+
+/*FORMULARIO*/
+
+.Formulario {
+    min-height: 40vh;
+    width: 100%;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 0;
+    background-color: #fff;
+}
+
+fieldset {
+    background-color: #b7282e;
+    border-radius: 16px;
+    border: none;
+    text-align: center;
+}
+
+.logo-contacto {
+    background-color: #fff;
+    border-radius: 50px;
+}
+
+.form {
+    padding: 0px 20px 15px 20px;
+    max-width: 600px;
+    width: 100%;
+}
+
+.form h2 {
+    color: #fff;
+    font-weight: 700;
+    font-size: 40px;
+    text-align: center;
+}
+
+.form h3 {
+    color: #fff;
+    font-weight: 400;
+    font-size: 20px;
+    text-align: center;
+}
+
+.form_input-contenedor :is(input, textarea) {
+    width: 100%;
+    padding: 3px;
+    padding: 9px;
+    margin: 3px 15px 3px 2px;
+    border: none;
+    border-radius: 5px;
+    box-shadow: 2px 2px 4px #0003;
+    background-color: #fff;
+}
+
+.form_input-contenedor input[type="submit"] {
+    color: #b7282e;
+    text-transform: uppercase;
+    font-weight: 800;
+}
+
+.form_input-contenedor textarea {
+    resize: none;
+    min-height: 120px;
+    font-family: inherit;
+}
+
+/*ICONO WHATSAPP*/
+
+.WhatsApp-icon {
+    width: 50px;
+    height: 50px;
+    background-image: url("icono-whatsaap.png");
+    background-size: cover;
+    position: fixed;
+    z-index: 40;
+    right: 10px;
+    bottom: 10px;
+}
